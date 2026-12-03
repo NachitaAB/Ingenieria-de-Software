@@ -1,0 +1,14 @@
+<?php
+require __DIR__ . '/bootstrap.php';
+$account = user();
+if (!$account) redirect('index.php');
+$roles = ['paciente' => 'Paciente', 'especialista' => 'Especialista', 'administrador' => 'Administrador'];
+$query = db()->prepare("SELECT created_at FROM audit_log WHERE user_id = ? AND action = 'inicio_sesion' ORDER BY id DESC LIMIT 5");
+$query->execute([$account['id']]);
+$activity = $query->fetchAll();
+?>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mi espacio · Onco-Oral</title><link rel="stylesheet" href="assets/style.css?v=3"><link rel="stylesheet" href="assets/profile.css?v=2"></head>
+<body class="dashboard"><?php require __DIR__ . '/sidebar.php'; ?>
+<main class="workspace"><header class="workspace-top"><span>Mi espacio / Inicio</span><span class="pill">Sesión activa</span></header><section class="greeting"><span class="eyebrow muted">CADA PASO CUENTA</span><h1>Hola, <?= e(explode(' ', $account['name'])[0]) ?>.</h1><p>Bienvenido a tu espacio de salud oral.</p></section><section class="welcome-card"><div><span class="eyebrow">ONCO-ORAL DETECTION EARLY</span><h2>El cuidado comienza<br>con una mirada a tiempo.</h2><p>Envía una imagen y consulta tus evaluaciones y resultados desde tu espacio personal.</p><span class="white-pill">Evaluaciones · Historial personal</span></div><div class="welcome-symbol" aria-hidden="true">+</div></section>
+<div class="module-grid"><article class="module"><span class="module-icon">↥</span><h3><a href="evaluaciones.php#nueva">Nueva evaluación →</a></h3><p>Envía una imagen e indica la fecha y el detalle de tu consulta.</p></article><article class="module"><span class="module-icon">◷</span><h3><a href="evaluaciones.php">Mis evaluaciones →</a></h3><p>Consulta tus imágenes, el estado de cada envío y los resultados disponibles.</p></article><article class="module"><span class="module-icon">✧</span><h3>Análisis con IA</h3><p>Los resultados preliminares se guardan en tu historial para revisión profesional.</p></article></div>
+<?php require __DIR__ . '/profile-summary.php'; ?><div class="details-grid"><section class="detail-card" id="account"><h3>Mi cuenta</h3><dl><dt>Nombre</dt><dd><?= e($account['name']) ?></dd><dt>Correo electrónico</dt><dd><?= e($account['email']) ?></dd><dt>Perfil</dt><dd><?= e($roles[$account['role']]) ?></dd></dl></section><section class="detail-card" id="activity"><h3>Últimos accesos</h3><p class="field-help">Actividad de tu cuenta · Horario UTC</p><ul class="activity-list"><?php foreach ($activity as $entry): ?><li><span class="status-dot"></span> Inicio de sesión <time><?= e($entry['created_at']) ?></time></li><?php endforeach ?></ul></section></div><p class="disclaimer">Prototipo académico. Las orientaciones de IA requieren valoración profesional y no constituyen diagnósticos definitivos.</p></main></body></html>

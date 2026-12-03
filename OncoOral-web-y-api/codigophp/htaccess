@@ -1,0 +1,13 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<FilesMatch "^(bootstrap\.php|auth\.php|profile\.php|profile-summary\.php|sidebar\.php|evaluation-service\.php|admin-service\.php|config.*\.php|onco-oral-config\.php|.*\.sql|.*\.md|.*\.zip)$">
+    Require all denied
+</FilesMatch>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “alt-php85” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-alt-php85 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
