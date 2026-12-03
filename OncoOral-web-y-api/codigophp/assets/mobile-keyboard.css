@@ -1,0 +1,23 @@
+/* Keep login and registration fields reachable above the mobile keyboard. */
+@media (max-width: 600px) {
+  body.access-page {
+    height: auto;
+    min-height: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+
+  .access-page .form-side {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .access-page input,
+  .access-page button {
+    scroll-margin-block: 24px;
+  }
+}

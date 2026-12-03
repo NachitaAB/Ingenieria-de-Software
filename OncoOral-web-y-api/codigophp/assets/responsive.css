@@ -1,0 +1,317 @@
+/* Responsive overrides shared by public pages and authenticated modules. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+.sidebar > .brand {
+  max-width: 100%;
+}
+
+.sidebar > .brand img {
+  display: block;
+  width: min(160px, 100%);
+  height: auto;
+  object-fit: contain;
+}
+
+.access-page .brand.brand-with-logo {
+  display: block;
+  width: min(100%, 230px);
+  max-width: 230px;
+  align-self: flex-start;
+}
+
+.access-page .brand-with-logo .brand-logo {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.workspace,
+.detail-card,
+.module,
+.upload-card,
+.history-item,
+form,
+fieldset {
+  min-width: 0;
+}
+
+.workspace-top,
+.section-heading {
+  flex-wrap: wrap;
+}
+
+.workspace table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.workspace pre {
+  max-width: 100%;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) and (min-width: 901px) {
+  .module-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workspace {
+    padding-right: 3%;
+    padding-left: 3%;
+  }
+}
+
+@media (max-width: 900px) {
+  .dashboard {
+    display: block;
+  }
+
+  .sidebar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 18px 4%;
+  }
+
+  .sidebar nav {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+  }
+
+  .sidebar nav a {
+    flex: 0 1 auto;
+  }
+
+  .sidebar-bottom {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+  }
+
+  .sidebar-bottom > .eyebrow {
+    display: none;
+  }
+
+  .sidebar-bottom strong,
+  .sidebar-bottom small {
+    margin: 0;
+  }
+
+  .sidebar-bottom form,
+  .logout {
+    margin: 0;
+  }
+
+  .workspace {
+    width: 100%;
+    max-width: none;
+    padding: 22px 4% 32px;
+  }
+
+  .module-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .image-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid,
+  .phone-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .access-page .brand.brand-with-logo {
+    width: min(100%, 180px);
+    max-width: 180px;
+    margin-bottom: 8px;
+  }
+
+  .story {
+    padding: 22px 6%;
+  }
+
+  .story h1 {
+    font-size: clamp(30px, 8vw, 38px);
+  }
+
+  .form-side {
+    padding: 24px 6% 20px;
+  }
+
+  .top-note {
+    margin-bottom: 24px;
+  }
+
+  .form-wrap h2 {
+    font-size: clamp(26px, 7vw, 32px);
+  }
+
+  .form-footer {
+    width: 100%;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+
+  .sidebar {
+    display: block;
+    padding: 16px 5%;
+  }
+
+  .sidebar > .brand {
+    margin-bottom: 14px;
+  }
+
+  .sidebar nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    margin: 0;
+  }
+
+  .sidebar nav a {
+    min-width: 0;
+    padding: 10px 8px;
+    overflow-wrap: anywhere;
+  }
+
+  .sidebar-bottom {
+    justify-content: space-between;
+    margin-top: 14px;
+  }
+
+  .workspace {
+    padding: 18px 5% 28px;
+  }
+
+  .workspace-top {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .greeting {
+    padding: 24px 0 18px;
+  }
+
+  .greeting h1 {
+    font-size: clamp(26px, 8vw, 33px);
+    overflow-wrap: anywhere;
+  }
+
+  .welcome-card {
+    display: block;
+    padding: 22px;
+  }
+
+  .welcome-card h2 {
+    font-size: clamp(25px, 7vw, 30px);
+  }
+
+  .welcome-symbol {
+    display: none;
+  }
+
+  .module-grid,
+  .details-grid,
+  .image-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .module-grid {
+    gap: 12px;
+  }
+
+  .upload-card,
+  .history-item,
+  .detail-card {
+    padding: 18px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+  }
+
+  .send-evaluation {
+    width: 100%;
+    max-width: none;
+  }
+
+  .image-gallery img {
+    height: auto;
+    max-height: 340px;
+  }
+
+  .small-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .small-gallery img {
+    height: 100px;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .activity-list time {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .sidebar nav {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .section-heading .pill {
+    white-space: normal;
+  }
+}

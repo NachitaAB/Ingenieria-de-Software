@@ -1,0 +1,278 @@
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.section-heading h2,
+.detail-card h2 {
+  font-size: 22px;
+  font-weight: 550;
+  letter-spacing: -.5px;
+  margin: 10px 0;
+}
+
+.evaluation-intro,
+.empty-state p,
+.diagnosis-card > p,
+.detail-card > .preserve-lines {
+  font-size: 13px;
+  color: #65758B;
+  line-height: 1.8;
+}
+
+.upload-card {
+  padding: 28px;
+}
+
+.upload-card input[type=date] {
+  max-width: 250px;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  min-height: 110px;
+  font: inherit;
+  font-size: 13px;
+  padding: 13px 15px;
+  border: 1px solid #DDE8EF;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+}
+
+textarea:focus-visible {
+  outline: 3px solid #27B8B0;
+  outline-offset: 3px;
+}
+
+.notice {
+  background: #EAF5FA;
+  color: #123B63;
+  border: 1px solid #DDE8EF;
+  font-size: 12px;
+}
+
+.image-inputs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding: 0;
+  border: 0;
+  margin: 24px 0 12px;
+  min-width: 0;
+}
+
+.image-inputs legend {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0;
+  margin-bottom: 12px;
+}
+
+.image-input {
+  border: 1px dashed #1976A5;
+  background: #F3F8FC;
+  border-radius: 9px;
+  padding: 16px;
+  min-width: 0;
+}
+
+.image-input label {
+  margin: 0;
+  font-size: 13px;
+}
+
+.image-input p {
+  font-size: 10px;
+  color: #65758B;
+}
+
+.image-input input[type=file] {
+  min-height: 0;
+  padding: 8px 0;
+  background: transparent;
+  border: 0;
+  font-size: 10px;
+  max-width: 100%;
+}
+
+.image-input input::file-selector-button {
+  border: 1px solid #DDE8EF;
+  background: #fff;
+  color: var(--ink);
+  padding: 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.send-evaluation {
+  max-width: 350px;
+  margin-bottom: 8px;
+}
+
+.history-section {
+  margin: 32px 0;
+}
+
+.history-section > .section-heading {
+  margin-bottom: 16px;
+}
+
+.text-link {
+  font-size: 12px;
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.history-item {
+  margin: 16px 0;
+  padding: 25px;
+}
+
+.history-item h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.history-date {
+  font-size: 11px;
+  color: #65758B;
+}
+
+.history-details {
+  font-size: 12px;
+  color: #65758B;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 100px;
+  overflow: auto;
+}
+
+.image-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.image-gallery a {
+  display: block;
+  min-width: 0;
+}
+
+.image-gallery img {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  background: #EAF5FA;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  display: block;
+}
+
+.image-gallery figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.image-gallery figcaption {
+  font-size: 10px;
+  color: #65758B;
+  margin-top: 8px;
+}
+
+.small-gallery {
+  max-width: 440px;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.small-gallery img {
+  height: 100px;
+  object-fit: cover;
+}
+
+.result-caption {
+  font-size: 12px;
+  color: #65758B;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 25px;
+}
+
+.empty-state .module-icon {
+  margin: 0;
+}
+
+.error-pill {
+  background: #f6e5df;
+  color: #8b4736;
+}
+
+.pagination {
+  display: flex;
+  gap: 22px;
+  justify-content: center;
+  font-size: 12px;
+  margin: 24px 0;
+}
+
+.pagination a {
+  text-decoration: underline;
+}
+
+.diagnosis-card {
+  margin: 22px 0;
+}
+
+.preserve-lines {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .image-inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .image-input p {
+    margin: 5px 0;
+  }
+
+  .image-gallery img {
+    height: 160px;
+  }
+
+  .upload-card {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 520px) {
+  .image-gallery:not(.small-gallery) {
+    grid-template-columns: 1fr;
+  }
+
+  .image-gallery img {
+    height: 220px;
+  }
+
+  .small-gallery img {
+    height: 80px;
+  }
+
+  .section-heading h2,
+  .detail-card h2 {
+    font-size: 20px;
+  }
+}

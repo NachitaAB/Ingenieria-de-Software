@@ -1,0 +1,17 @@
+/* El CSP del sitio solo permite hojas de estilo externas del mismo dominio. */
+.story-copy h1 {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+.forgot-password {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 14px;
+}
+
+.forgot-password a {
+  color: #1976a5;
+  font-weight: 650;
+  text-underline-offset: 3px;
+}
